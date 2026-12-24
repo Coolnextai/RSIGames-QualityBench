@@ -1,0 +1,162 @@
+{
+  "schema_version": "coolnext.report_card.v1",
+  "benchmark_version": "v3.4",
+  "enums": {
+    "track": ["track_a_blackbox", "track_b_whitebox"],
+    "status": ["SCORED", "INSUFFICIENT", "SKIPPED"],
+    "pill_status": ["ok", "warn", "error"],
+    "severity": ["P0", "P1", "P2"],
+    "genre_ids": [
+      "shooter",
+      "action_platformer",
+      "roguelike_survival",
+      "racing_physics",
+      "strategy_td",
+      "card_turnbased",
+      "sim_management",
+      "puzzle_logic",
+      "narrative_mystery",
+      "general_fallback"
+    ]
+  },
+  "game": {
+    "slug": "kuzushi",
+    "title": "KUZUSHI（崩し）",
+    "url": "https://coolnext.ai/games/kuzushi/",
+    "track": "track_a_blackbox",
+    "track_label": "Track A · 纯黑盒",
+    "tier": "tier_1",
+    "evaluated_at": "2026-12-21T15:51:00+08:00"
+  },
+  "overall": {
+    "status": "SCORED",
+    "total_score": 75,
+    "raw_total": 75.18,
+    "coverage_pct": 97.5,
+    "one_line_summary": "黑白红美术与高速清房斩击极具张力，但全程无音频且竖屏视野裁切。",
+    "player_verdict": "值得尝试，优先推荐桌面横屏体验。"
+  },
+  "telemetry": {
+    "gpu_renderer": "Apple M3 Max (Metal)",
+    "fcp_ms": 2156,
+    "avg_fps": 117.9,
+    "raf_p95_ms": 9.2,
+    "input_latency_p95_ms": 7.3,
+    "audio_starts": 0,
+    "console_errors": 0,
+    "pills": [
+      { "key": "fps", "label": "FPS", "value": "117.9", "status": "ok" },
+      { "key": "raf_p95", "label": "P95 帧间隔", "value": "9.2ms", "status": "ok" },
+      { "key": "input", "label": "输入延迟", "value": "7.3ms", "status": "ok" },
+      { "key": "audio", "label": "音频探针", "value": "0 触发（无声）", "status": "error" },
+      { "key": "errors", "label": "报错", "value": "0", "status": "ok" }
+    ]
+  },
+  "dimensions": {
+    "engineering": {
+      "label": "工程与性能",
+      "score": 15.4,
+      "max_score": 20,
+      "summary": "桌面 117.9 FPS 极流畅、0 报错；但 390×844 竖屏下两侧武器台被裁在边缘。",
+      "meta": "Metal GPU · 4361 帧采样",
+      "items": [
+        { "id": "E1", "name": "首屏加载", "grade": 4, "score": 3.52, "max": 4 },
+        { "id": "E2", "name": "输入响应", "grade": 4, "score": 3.52, "max": 4 },
+        { "id": "E3", "name": "运行流畅度", "grade": 4, "score": 3.52, "max": 4 },
+        { "id": "E4", "name": "报错与多端适配", "grade": 2, "score": 1.80, "max": 4 },
+        { "id": "E5", "name": "容错与重开", "grade": 4, "score": 3.08, "max": 4 }
+      ]
+    },
+    "gameplay": {
+      "label": "核心玩法",
+      "score": 30.6,
+      "max_score": 40,
+      "is_hybrid": true,
+      "genre_summary_label": "动作平台与街机 75% + 肉鸽构筑与生存 25%",
+      "summary": "俯视角近战清房节奏极爽，具备多武器与分支房间，但武器台仅单字难提前对比。",
+      "genres": [
+        {
+          "id": "action_platformer",
+          "name": "动作平台与街机",
+          "weight_pct": 75,
+          "genre_score_100": 76.8,
+          "weighted_contribution": 23.04,
+          "summary": "方向性攻击、打击演出与清房反馈突出，深层技巧收益待同局对照复测。",
+          "items": [
+            { "id": "A1", "name": "移动与操控宽容", "layer": "basic", "grade": 4 },
+            { "id": "A2", "name": "碰撞判定与视觉一致", "layer": "basic", "grade": 4 },
+            { "id": "A3", "name": "障碍与地形可读性", "layer": "basic", "grade": 4 },
+            { "id": "A4", "name": "过关与重试循环", "layer": "basic", "grade": 4 },
+            { "id": "A5", "name": "动作技巧与时机收益", "layer": "depth", "grade": 3 },
+            { "id": "A6", "name": "路线与解法选择", "layer": "depth", "grade": 3 },
+            { "id": "A7", "name": "贪分与生存取舍", "layer": "depth", "grade": 3 },
+            { "id": "A8", "name": "机关与动作组合联动", "layer": "depth", "grade": 3 }
+          ]
+        },
+        {
+          "id": "roguelike_survival",
+          "name": "肉鸽构筑与生存",
+          "weight_pct": 25,
+          "genre_score_100": 76.0,
+          "weighted_contribution": 7.60,
+          "summary": "具备地牢分支、宝藏房与多武器配置；中后期流派成型尚未覆盖。",
+          "items": [
+            { "id": "R1", "name": "即时移动与避险空间", "layer": "basic", "grade": 4 },
+            { "id": "R2", "name": "威胁可读与伤害归因", "layer": "basic", "grade": 3 },
+            { "id": "R3", "name": "构筑获取与配置闭环", "layer": "basic", "grade": 4 },
+            { "id": "R4", "name": "单位/词条功能差异", "layer": "basic", "grade": 4 },
+            { "id": "R5", "name": "构筑成长收益", "layer": "depth", "grade": null },
+            { "id": "R6", "name": "流派多样性", "layer": "depth", "grade": 3 },
+            { "id": "R7", "name": "生存与贪发育取舍", "layer": "depth", "grade": 3 },
+            { "id": "R8", "name": "协同羁绊与战场联动", "layer": "depth", "grade": null }
+          ]
+        }
+      ]
+    },
+    "experience": {
+      "label": "视听与体验",
+      "score": 29.1,
+      "max_score": 40,
+      "summary": "黑白红刀光与镜头演出惊艳，但双通道音频探针全程为 0，密集交火红边略杂乱。",
+      "meta": "已核验 14 张关键帧与音频探针",
+      "items": [
+        { "id": "X1", "name": "UI 清晰与 30 秒上手", "grade": 3 },
+        { "id": "X2", "name": "美术风格与视觉可读", "grade": 4 },
+        { "id": "X3", "name": "交互反馈与爽感", "grade": 4 },
+        { "id": "X4", "name": "音效与音频支持", "grade": 1 },
+        { "id": "X5", "name": "挑战预警与公平感", "grade": 3 },
+        { "id": "X6", "name": "节奏编排", "grade": 4 },
+        { "id": "X7", "name": "成长与正向反馈", "grade": 3 },
+        { "id": "X8", "name": "题材契合与持续吸引", "grade": 4 }
+      ]
+    }
+  },
+  "deductions": [
+    {
+      "severity": "P1",
+      "module": "experience",
+      "title": "战斗会话未捕获任何有效音频输出",
+      "detail": "WebAudio 与 HTMLAudio 启动计数及峰值均为 0，攻击与受击无音效反馈。",
+      "fix": "检查首次交互音频解锁、默认音量与音效资源加载。",
+      "evidence_refs": ["probe:audio_starts=0", "step_043.png"]
+    },
+    {
+      "severity": "P1",
+      "module": "engineering",
+      "title": "390 竖屏丢失侧向战场信息",
+      "detail": "竖屏左右武器台裁在边缘，右上 HUD 挤占场景，底部说明消失。",
+      "fix": "按战场关键边界动态缩放竖屏镜头，改用可折叠迷你地图。",
+      "evidence_refs": ["98_wide_1920x1080.png", "99_narrow_390x844.png"]
+    }
+  ],
+  "ai_limitations": "仅完成第一区域黑盒实玩，未覆盖后续区域与多流派通关，因此 R5、R8 标 null 不扣分。",
+  "assets": {
+    "replay_video_url": "/reports/kuzushi/recording.mp4",
+    "full_report_url": "/reports/kuzushi/report.html",
+    "keyframe_thumbnails": [
+      "/reports/kuzushi/01_title.png",
+      "/reports/kuzushi/step_043.png",
+      "/reports/kuzushi/99_narrow_390x844.png"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "example-web-game",
+    "name": "Example Web Game",
+    "url": "https://example.com/your-web-game/",
+    "source_repo": null,
+    "notes": "Replace with your target web game URL; Track A vs Track B is detected automatically."
+  }
+]

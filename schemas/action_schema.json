@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["observation", "phase", "done", "done_reason", "actions"],
+  "properties": {
+    "observation": {
+      "type": "string",
+      "description": "用1-2句中文简要描述当前画面状态、可见规则/目标以及上一步结果"
+    },
+    "phase": {
+      "type": "string",
+      "enum": ["title_menu", "tutorial", "active_gameplay", "settlement", "stuck"],
+      "description": "当前所处阶段"
+    },
+    "done": {
+      "type": "boolean",
+      "description": "若已完成至少1个完整核心循环（如打完1局结算/完成多轮核心决策与反馈并试过重开或次要功能），或确认持续卡死无法推进，置为 true"
+    },
+    "done_reason": {
+      "type": "string",
+      "description": "若 done=true 说明收尾原因；否则为空字符串"
+    },
+    "actions": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "接下来要连续执行的1至4个安全黑盒键鼠动作（坐标基于当前 1280x720 截图）",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "x", "y", "x2", "y2", "key", "text", "ms", "dy", "note"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["click", "drag", "key", "type", "wheel", "wait"]
+          },
+          "x": {"type": "integer"},
+          "y": {"type": "integer"},
+          "x2": {"type": "integer"},
+          "y2": {"type": "integer"},
+          "key": {"type": "string"},
+          "text": {"type": "string"},
+          "ms": {"type": "integer"},
+          "dy": {"type": "integer"},
+          "note": {"type": "string"}
+        }
+      }
+    }
+  }
+}

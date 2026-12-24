@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local run artifacts & heavy media
+runs/
+runs_v34/
+runs_v34_backrec/
+sources_v34/
+report_cards_v34/
+board.html
+board_v34.html
+games_catalog.json
+*.mp4
+*.webm
+*.zip
+*.log
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
