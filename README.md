@@ -60,6 +60,22 @@ flowchart TD
 
 ---
 
+## Why AI Can Evaluate "Fun" — and How We Do It
+
+A natural first question is: *"Fun" is subjective—how can an AI evaluate it reliably?*
+
+The key is that we never ask an AI to guess whether humans will subjectively fall in love with a game. Instead, we separate "fun" into two layers: **verifiable design craft** underneath, and **subjective player taste** on top.
+
+Most of what makes a game feel good isn't magic—it rests on observable fundamentals: whether a player grasps the goal in 30 seconds, whether controls feel responsive, whether threats are telegraphed fairly, whether different strategies actually pay off, and whether pacing and audiovisual feedback land cleanly. A game missing these fundamentals rarely feels fun, and every one of them can be observed and verified. Subjective player reception, meanwhile, is complemented upstream by our **Gameplay Feedback Predictor**, trained on real player reviews.
+
+In practice, we turn subjective game quality into a reproducible evaluation in three steps:
+
+- **Break industry craft into concrete questions**: Instead of asking *"is this game fun?"*, we encode production and design know-how into concrete checks across 9 genres so every judgment has a clear anchor.
+- **Have the AI actually play**: Rather than judging from static screenshots or source code alone, the agent plays inside a real browser—acting, failing, and restarting—while we record FPS, latency, audio, and errors underneath.
+- **Anchor every score to runtime evidence**: Every grade must cite real screenshots or telemetry keys, verified automatically before deterministic scoring. Late-game content missed due to agent limits is recorded in `ai_limitations` instead of penalizing the game.
+
+---
+
 ## How Scoring Works
 
 Every game is evaluated on a 100-point scale across three dimensions:
