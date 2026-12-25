@@ -3,7 +3,7 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Benchmark](https://img.shields.io/badge/Spec-GameBenchmark_v3.4-0ea5e9.svg)](docs/RUBRIC_SPEC.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](requirements.txt)
-[![Hugging Face](https://img.shields.io/badge/Hugging_Face-Gameplay_Feedback_Predictor_(Coming_Soon)-ffd21e.svg)](docs/FEEDBACK_PREDICTOR.md)
+[![Hugging Face](https://img.shields.io/badge/Hugging_Face-Gameplay_Feedback_Dataset-ffd21e.svg)](https://huggingface.co/datasets/maggieliu696/gameplay-feedback-training)
 
 [English](README.md) | **简体中文** | [系统架构](docs/ARCHITECTURE.md) | [量表规范](docs/RUBRIC_SPEC.md) | [玩法反馈预测器](docs/FEEDBACK_PREDICTOR.md)
 
@@ -14,7 +14,8 @@
 ## 最新动态
 
 - **[2026-12]** 开源 **RSIGames-QualityBench v3.4** 框架首版（不含实验跑数），提供完整的双轨试玩代码、动态品类量表、Schema 与证据校验工具。
-- **[即将上线]** 配套子模块 **玩法反馈预测器**（`feedback_predictor/` 与 Hugging Face 数据集），以及完整的实测评测结果报告。
+- **[2026-12]** 配套 **玩法反馈数据集** 已上线 Hugging Face：[maggieliu696/gameplay-feedback-training](https://huggingface.co/datasets/maggieliu696/gameplay-feedback-training)（持续迭代中）。
+- **[即将上线]** 配套评估脚本（`feedback_predictor/`）与完整的实测评测结果报告。
 
 ---
 
@@ -164,7 +165,7 @@ python3 src/run_v34.py --slug example-web-game --model <your-model-id>
 
 给它同一款游戏的两张中性「设计卡」（只写局面、目标、操作和限制，不写主观评价），它会在 **10 项玩家体验维度**（5 项乐趣来源 + 5 项体验问题）上分别预测哪一版更容易被玩家提到，而不强行揉成一个单一的“好玩分”。
 
-后续方法文档、Schema、计分脚本与脱敏示例会放在 `feedback_predictor/` 目录中，审核通过的结构化数据集及可选模型文件托管在 Hugging Face。详情见 [docs/FEEDBACK_PREDICTOR.md](docs/FEEDBACK_PREDICTOR.md)。
+后续方法文档、Schema、计分脚本与脱敏示例会放在 `feedback_predictor/` 目录中；审核通过的结构化数据集已托管在 Hugging Face：[maggieliu696/gameplay-feedback-training](https://huggingface.co/datasets/maggieliu696/gameplay-feedback-training)。详情见 [docs/FEEDBACK_PREDICTOR.md](docs/FEEDBACK_PREDICTOR.md)。
 
 ---
 
@@ -183,7 +184,7 @@ python3 src/run_v34.py --slug example-web-game --model <your-model-id>
 ## 路线图
 
 - [x] **v3.4 框架首版**：开源双轨试玩、底层探针、动态 `9 + 1` 量表、算分与证据审计。
-- [ ] **玩法反馈预测器合入**：上线 `feedback_predictor/` 评测代码与 Hugging Face 数据集。
+- [ ] **玩法反馈预测器合入**：上线 `feedback_predictor/` 评测代码并持续迭代 [Hugging Face 数据集](https://huggingface.co/datasets/maggieliu696/gameplay-feedback-training)。
 - [ ] **实验结果与公开榜单**：发布经审计的多游戏实测报告与校准分析。
 - [ ] **工程打包**：补充 `pyproject.toml` 与 Docker 运行环境。
 

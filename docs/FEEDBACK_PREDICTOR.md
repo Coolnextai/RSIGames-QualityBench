@@ -1,6 +1,6 @@
 # Companion Module: Gameplay Feedback Predictor
 
-> **Status**: Integration & Hugging Face dataset release in progress. This document defines the scope, taxonomy, and GitHub ↔ Hugging Face collaboration protocol for the **Gameplay Feedback Predictor** sub-project within **RSIGames-QualityBench**.
+> **Status**: Hugging Face dataset is live at [maggieliu696/gameplay-feedback-training](https://huggingface.co/datasets/maggieliu696/gameplay-feedback-training) (actively iterating); GitHub evaluation module integration is in progress. This document defines the scope, taxonomy, and GitHub ↔ Hugging Face collaboration protocol for the **Gameplay Feedback Predictor** sub-project within **RSIGames-QualityBench**.
 
 ---
 
@@ -42,5 +42,5 @@ Dimensions are **intentionally not collapsed into a single scalar "fun score"**,
 | Artifact | Hosting Platform | Distribution Policy |
 |---|---|---|
 | Method docs, 10-dim taxonomy, JSON schemas, evaluation scripts, curated examples | **GitHub** (`feedback_predictor/`) | Open-source (`Apache-2.0`) |
-| Curated Design Cards, aggregated 10-dim mention rates, evaluation pairs | **Hugging Face Dataset** *(Link TBD)* | Structured dataset only (no raw player review texts); public or gated access |
+| Curated Design Cards, aggregated 10-dim mention rates, evaluation pairs | **Hugging Face Dataset**: [maggieliu696/gameplay-feedback-training](https://huggingface.co/datasets/maggieliu696/gameplay-feedback-training) | Structured dataset only (no raw player review texts); actively updated |
 | Model weights (`v5_3k_hybrid`) & rule statistics table | **Hugging Face Model** *(Optional / Gated)* | Not bundled in GitHub; distributed separately if requested |

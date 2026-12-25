@@ -3,7 +3,7 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Benchmark](https://img.shields.io/badge/Spec-GameBenchmark_v3.4-0ea5e9.svg)](docs/RUBRIC_SPEC.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](requirements.txt)
-[![Hugging Face](https://img.shields.io/badge/Hugging_Face-Gameplay_Feedback_Predictor_(Coming_Soon)-ffd21e.svg)](docs/FEEDBACK_PREDICTOR.md)
+[![Hugging Face](https://img.shields.io/badge/Hugging_Face-Gameplay_Feedback_Dataset-ffd21e.svg)](https://huggingface.co/datasets/maggieliu696/gameplay-feedback-training)
 
 **English** | [简体中文](README.zh-CN.md) | [Architecture](docs/ARCHITECTURE.md) | [Rubric Spec](docs/RUBRIC_SPEC.md) | [Feedback Predictor](docs/FEEDBACK_PREDICTOR.md)
 
@@ -14,7 +14,8 @@
 ## News
 
 - **[2026-12]** Released **RSIGames-QualityBench v3.4** (clean framework release, without experimental runs): dual-track play runner, dynamic multi-genre rubric, schemas, and evidence auditing tools.
-- **[Upcoming]** Companion **Gameplay Feedback Predictor** (`feedback_predictor/` + curated Hugging Face dataset) and audited benchmark evaluation reports.
+- **[2026-12]** Published the companion **Gameplay Feedback Dataset** on Hugging Face: [maggieliu696/gameplay-feedback-training](https://huggingface.co/datasets/maggieliu696/gameplay-feedback-training) (actively iterating).
+- **[Upcoming]** Companion evaluation scripts (`feedback_predictor/`) and audited benchmark evaluation reports.
 
 ---
 
@@ -164,7 +165,7 @@ While **QualityBench** evaluates playable builds, our companion sub-project **Ga
 
 Given two neutral **Design Cards** for the same game (situation, goal, actions, and constraints — no subjective wording), it predicts pairwise direction across **10 player-experience dimensions** (5 fun drivers and 5 friction points), keeping trade-offs visible instead of collapsing them into a single scalar score.
 
-Method docs, schemas, evaluation scripts, and curated examples will be added under `feedback_predictor/`, while curated structured datasets and optional model artifacts live on Hugging Face. See [docs/FEEDBACK_PREDICTOR.md](docs/FEEDBACK_PREDICTOR.md) for details.
+Method docs, schemas, evaluation scripts, and curated examples will be added under `feedback_predictor/`, while the curated structured dataset is hosted on Hugging Face at [maggieliu696/gameplay-feedback-training](https://huggingface.co/datasets/maggieliu696/gameplay-feedback-training). See [docs/FEEDBACK_PREDICTOR.md](docs/FEEDBACK_PREDICTOR.md) for details.
 
 ---
 
@@ -183,7 +184,7 @@ Method docs, schemas, evaluation scripts, and curated examples will be added und
 ## Roadmap
 
 - [x] **v3.4 Clean Framework**: Dual-track runner, runtime telemetry, dynamic `9 + 1` rubric, deterministic scorer, and evidence auditing.
-- [ ] **Gameplay Feedback Predictor**: Integrate `feedback_predictor/` evaluation code & publish the Hugging Face dataset.
+- [ ] **Gameplay Feedback Predictor**: Integrate `feedback_predictor/` evaluation code & continue iterating on the [Hugging Face dataset](https://huggingface.co/datasets/maggieliu696/gameplay-feedback-training).
 - [ ] **Benchmark Results & Leaderboard**: Release audited multi-game reports and calibration analysis.
 - [ ] **Packaging**: Add `pyproject.toml` and Docker runtime support.
 
